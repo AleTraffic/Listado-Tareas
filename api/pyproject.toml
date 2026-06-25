@@ -1,0 +1,17 @@
+[project]
+name = "taskmaster-api"
+version = "0.1.0"
+description = "API REST de TaskMaster (FastAPI) sobre el núcleo de dominio"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.111",
+    "uvicorn[standard]>=0.30",
+    "taskmaster-nucleo",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]

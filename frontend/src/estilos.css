@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/* ============================================================
+   TaskMaster · sistema de color y tipografía (tema claro)
+   Tokens portados desde design-source. Tailwind v4 genera
+   utilidades a partir de @theme: bg-canvas, text-plum, bg-magenta…
+   ============================================================ */
+@theme {
+  /* Marca */
+  --color-magenta: #e0457e;
+  --color-magenta-strong: #c2255c;
+  --color-rose: #e573ab;
+  --color-plum: #3a2330;
+  --color-teal: #1fa39a;
+
+  /* Superficies */
+  --color-canvas: #fbf1f6;
+  --color-surface: #ffffff;
+  --color-surface-2: #fbe7f0;
+  --color-rose-wash: #fae7f0;
+
+  /* Texto */
+  --color-fg1: #3a2330;
+  --color-fg2: #6e5260;
+  --color-fg3: #ab8e9c;
+
+  /* Semántico */
+  --color-exito: #e573ab;
+  --color-aviso: #d98a1f;
+  --color-peligro: #e5484d;
+  --color-info: #1fa39a;
+
+  /* Bordes */
+  --color-borde: rgba(150, 55, 95, 0.14);
+  --color-borde-fuerte: rgba(150, 55, 95, 0.24);
+
+  /* Tipografía */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Radios */
+  --radius-tarjeta: 16px;
+  --radius-fila: 11px;
+}
+
+:root {
+  --grad-marca: linear-gradient(40deg, #f4729e 0%, #e64980 52%, #c2255c 100%);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-fg1);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.grad-marca {
+  background: var(--grad-marca);
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(150, 55, 95, 0.2);
+  border-radius: 999px;
+}

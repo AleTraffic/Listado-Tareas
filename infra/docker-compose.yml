@@ -1,0 +1,51 @@
+# Orquestación de TaskMaster. Arranque garantizado:
+#   db (sano) -> migrate (alembic upgrade + siembra) -> api
+# Ejecuta desde infra/:  docker compose up --build
+name: taskmaster
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: taskmaster
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-cambia_esto}
+      POSTGRES_DB: taskmaster
+    ports: ["5432:5432"]
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      # crea extensiones citext/pgcrypto/pg_trgm en el primer arranque
+      - ../base-de-datos/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U taskmaster -d taskmaster"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  migrate:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.api
+    working_dir: /app/backend
+    command: sh -c "alembic upgrade head && python sembrar.py"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://taskmaster:${DB_PASSWORD:-cambia_esto}@db:5432/taskmaster
+      JWT_SECRET: ${JWT_SECRET:?define-un-secreto-en-infra/.env}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.api
+    environment:
+      DATABASE_URL: postgresql+asyncpg://taskmaster:${DB_PASSWORD:-cambia_esto}@db:5432/taskmaster
+      JWT_SECRET: ${JWT_SECRET:?define-un-secreto-en-infra/.env}
+      ORIGENES_CORS: ${ORIGENES_CORS:-http://localhost:5173}
+    ports: ["8000:8000"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  db_data:
