@@ -12,10 +12,12 @@ export function establecerToken(token: string | null): void {
 }
 
 export class ErrorApi extends Error {
+  mensaje: string;
   codigo: string;
   estado: number;
   constructor(mensaje: string, codigo: string, estado: number) {
     super(mensaje);
+    this.mensaje = mensaje;
     this.codigo = codigo;
     this.estado = estado;
   }
